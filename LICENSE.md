@@ -40,8 +40,8 @@ Texto de la licencia: <https://creativecommons.org/licenses/by-sa/4.0/legalcode.
 
 ## Fuente tipográfica
 
-Comic Neue se descarga desde Google Fonts y se distribuye bajo SIL Open Font
-License 1.1. No se incluye en el repositorio.
+Comic Neue se incluye en `fonts/ComicNeue-Bold.ttf` y se distribuye bajo SIL Open
+Font License 1.1 (se puede redistribuir con la licencia).
 
 ## Imágenes de ejemplo
 
