@@ -42,7 +42,7 @@ regenerar la imatge i a pagar-ne una altra.
 3. **Fitxa de personatges**: 3–4 trets distintius repetits a cada prompt. Amb dibuix
    pla no cal imatge de referència.
 4. **Una imatge per vinyeta** (`image_generate`, aspecte `landscape`). El prompt, en
-   anglès: estat pla, contorn gruixut, colors vius; **no text, no letters, no speech
+   anglès: estil pla, contorn gruixut, colors vius; **no text, no letters, no speech
    balloons, no captions**; espai buit a dalt a l'esquerra i a la dreta per a les
    bafarades; res important a les vores (el muntatge retalla).
 5. **Bafarades amb `scripts/comic_panel.py`** (al repo). Text real amb Comic Neue
@@ -70,7 +70,7 @@ regenerar la imatge i a pagar-ne una altra.
 
 ## Altres idiomes
 
-El procés no depèn de l'idioma: només cal una font amb els glífons (Comic Neue
+El procés no depèn de l'idioma: només cal una font amb els glifs (Comic Neue
 cobreix llatí i grec bàsic; per a ciríl·lic, àrab, CJK o devanagari cal una font
 Noto). En àrab o hebreu, a més, l'ordre de les bafarades s'inverteix i cal
 `arabic_reshaper` + `python-bidi`.
