@@ -1,7 +1,7 @@
 ---
 name: comic-aula-catala
 description: "Use when creant un còmic per a classe a partir d'un relat."
-version: 1.1.0
+version: 1.2.0
 author: Hermes + Angel Pons
 license: MIT
 platforms: [linux]
@@ -41,14 +41,31 @@ regenerar la imatge i a pagar-ne una altra.
    cada bafarada. S'aprova aquí, que és gratis.
 3. **Fitxa de personatges**: 3–4 trets distintius repetits a cada prompt. Amb dibuix
    pla no cal imatge de referència.
-4. **Una imatge per vinyeta** (`image_generate`, aspecte `landscape`). El prompt, en
-   anglès: estil pla, contorn gruixut, colors vius; **no text, no letters, no speech
-   balloons, no captions**; espai buit a dalt a l'esquerra i a la dreta per a les
-   bafarades; res important a les vores (el muntatge retalla).
+4. **Una imatge per vinyeta** (`image_generate`, aspecte `landscape`, 1536 × 1024).
+   El prompt, en anglès: estil pla, contorn gruixut, colors vius; **no text, no
+   letters, no speech balloons, no captions**; espai buit a dalt a l'esquerra i a
+   la dreta per a les bafarades; res important a les vores (el muntatge retalla).
+4b. **Mirar la imatge abans de muntar-la** (`vision_analyze`): cap lletra ni globus
+   dibuixat, cares lliures, espai buit on aniran les bafarades. Una lletra intrusa no
+   s'esborra: es torna a generar o es tapa en la composició. Mirar-la costa zero;
+   descobrir-ho després d'haver muntat la pàgina, una imatge.
 5. **Bafarades amb `scripts/comic_panel.py`** (al repo). Text real amb Comic Neue
-   Bold; bafarada i cua pintades com una sola forma amb màscara.
+   Bold; bafarada i cua pintades com una sola forma amb màscara. El cos de lletra
+   **s'ajusta sol**: baixa fins que el bloc deixa 28 px fins al contorn real de la
+   forma (no del rectangle), i les línies es tallen al 92 % de l'ample interior per
+   no tocar els casquets. Ordre:
+
+   ```
+   python3 scripts/comic_panel.py vinyeta.png sortida.png spec.json
+   ```
+
+   `spec.json`: `{"size": 44, "bubbles": [{"box": [x0,y0,x1,y1],
+   "tail": [[x,y],[x,y],[punta]], "text": "…", "shape": "round"|"cloud"}]}`.
+   Sense `text` deixa la bafarada buida (fitxa de l'alumne).
 6. **Muntatge de pàgina** a 300 dpi, A4 210 × 297 mm, marges de 15 mm. Un quart de
-   pàgina = 105 × 74 mm.
+   pàgina = 105 × 74 mm (1,42:1): la imatge es **retalla pels costats** per encaixar-hi,
+   no s'estira. La resta de la pàgina es deixa en blanc amb les caselles marcades
+   mentre no hi hagi més vinyetes.
 7. **Lliurables**: PNG de cada vinyeta, PNG/PDF de la pàgina, el text del còmic en
    document a part (transcripció → vocabulari → expressions figurades) i, sense
    cost, la versió amb bafarades buides i la fitxa de l'alumne.
@@ -75,10 +92,22 @@ cobreix llatí i grec bàsic; per a ciríl·lic, àrab, CJK o devanagari cal una
 Noto). En àrab o hebreu, a més, l'ordre de les bafarades s'inverteix i cal
 `arabic_reshaper` + `python-bidi`.
 
+## Repartiment amb el Taller
+
+La guia viu al repo <https://github.com/aph59/comic-aula-catala> i les quatre skills
+juntes a <https://github.com/aph59/skills-taller>. Vía preferent: un **text** amb la
+URL i la carpeta de destinació (`/workspace/hermes/skills/`), i demanar verificació
+amb el commit i una línia literal del fitxer. El zip només si l'altre agent no té
+xarxa cap a GitHub, i llavors l'usuari l'ha d'**adjuntar o reenviar**: «copiar» un
+fitxer al Telegram copia el nom, no el fitxer.
+
 ## Errors ja comesos
 
 - Demanar el text dins de la imatge: surt amb faltes i no es pot corregir.
 - Dibuixar la cua com un triangle amb contorn: la línia travessa la bafarada.
-- **Bafarada de núvol**: amb els bultos sols no tanca i el contorn es cola per dins. Cal un **núcleo sòlid** i els bultos al voltant (ja resolt a l'script).
+- **Bafarada de núvol**: amb els bonys sols no tanca i el contorn es cola per dins.
+  Cal un **nucli sòlid** i els bonys al voltant (ja resolt a l'script).
 - Bafarada petita per escriure-hi a mà: cal fer-la més gran que la de text.
+- Si el text surt molt petit, la culpa és de la caixa, no del relleno: engrandir
+  la bafarada abans de tocar el `pad` (28 px per defecte).
 - Inflar el glossari en una vinyeta de dues frases: quatre o cinc entrades, no vint.
