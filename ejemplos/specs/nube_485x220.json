@@ -1,0 +1,30 @@
+{
+ "font": "fonts/ComicNeue-Bold.ttf",
+ "size": 44,
+ "bubbles": [
+  {
+   "box": [
+    760,
+    60,
+    1245,
+    280
+   ],
+   "tail": [
+    [
+     960,
+     278
+    ],
+    [
+     1010,
+     278
+    ],
+    [
+     985,
+     430
+    ]
+   ],
+   "text": "Pensa-ho bé!",
+   "shape": "cloud"
+  }
+ ]
+}
